@@ -15,10 +15,10 @@ harnesses that auto-load them):
 - `cypress-author/`, `cypress-docs/`, `cypress-explain/`, `cypress-tap/` - official Cypress
   AI toolkit (`cypress-io/ai-toolkit`) skills for authoring, explaining, documenting, and
   live-inspecting Cypress E2E & Component tests in TypeScript (adopted 2026-11-15).
-- `gea-framework/`, `gea-ui-components/`, `playground-browser-bundles/`, `react-to-gea-migration/` -
-  official Gea framework skills vendored from `dashersw/gea` (adopted 2026-11-30). Skill discovery is
-  upward-only from the launch directory, so this copy serves agents launched from the zima root;
-  member repos keep their own copies for repo-launched agents (tahmin-ligi already has its own install).
+- `shadcn/` - official shadcn/ui skill from `shadcn-ui/ui` (adopted 2026-12-02 for coin-tracker's
+  React + shadcn/ui panel rewrite, coin-tracker#283). On load it runs `npx shadcn@latest info --json`
+  and pre-allows `npx shadcn@latest *`; reviewed before adoption (skills.sh audit flagged the
+  auto-run as an anomaly). `migrate-radix-to-base` from the same package was not adopted (Radix is used).
 - `opencode-cli/` - delegate subagent roles (explorer/worker/reviewer/acceptance) to the
   local `opencode` CLI (v2.3.0) on `zai-coding-plan/glm-5.3` (`glm-5.3-flash` for fast read
   tasks) to save primary-model quota (adopted 2026-11-14).

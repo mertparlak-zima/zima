@@ -6,8 +6,8 @@
 |---|---|
 | Dir | `projects/coin-tracker` |
 | GitHub | https://github.com/mertparlak-zima/coin-tracker |
-| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first architecture (Hono API, PostgreSQL 17, BullMQ worker, Redis) with Gea panel |
-| Stack | TypeScript, Gea + Vite, Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 17 + worker `node:sqlite` WAL), Docker, Node 24 |
+| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first architecture (Hono API, PostgreSQL 17, BullMQ worker, Redis) with Gea panel (being rewritten in React + shadcn/ui under the v2 epic #278) |
+| Stack | TypeScript, Gea + Vite (→ React + Vite + shadcn/ui, #283), Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 17 + worker `node:sqlite` WAL), Docker, Node 24 |
 | Default branch | `main` |
 | Local state | clean |
 
@@ -44,6 +44,8 @@ zima-filed ci.yml fix is DONE); fork guard and exact label set unchanged.
   M9 (foundation) and M10 (paper MVP/acceptance); old closed resources remain historical.
 
 ## Leader notes
+
+- 2026-12-02 v2 simplification (owner decision, epic [#278](https://github.com/mertparlak-zima/coin-tracker/issues/278), milestone M12): no Rust rewrite. Phases #279 (remove in-app password/auth; Cloudflare Access only), #280 (single PostgreSQL via Drizzle; worker SQLite journal/outbox removed; DB reset authorized, VPS unused meanwhile), #281 (single indicator library + live/replay parity, closed-candle entries by default, TP/SL modes, Order Blocks removed), #282 (`packages/core` + `apps/*`, compose watch), #283 (React + shadcn/ui panel, sidebar + URL routing; Gea removed from this repo), #284 (docs/skills reduced to short, code-first). During the epic: phase PRs to `main`, one independent review per phase; per-PR VERSION bump and independent acceptance suspended. #277 and UI issues #229–#234/#242 closed as superseded.
 
 - Fork-PR guard required on CI (self-hosted runner).
 - Runner stays running; do not "helpfully" stop it when idle.

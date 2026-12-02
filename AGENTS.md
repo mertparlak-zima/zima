@@ -56,7 +56,7 @@ preamble from `.agents/skills/zima-leader/references/preamble.md`.
 | modern-web-guidance | `.agents/skills/modern-web-guidance/SKILL.md` | web-facing (panel/UI) implementation, analysis or review; using the guidance CLI |
 | drizzle | `.agents/skills/drizzle/SKILL.md` | reading/editing Drizzle ORM schemas/queries, `drizzle.config.ts`, or running `drizzle-kit` migrations |
 | cypress-author | `.agents/skills/cypress-author/SKILL.md` | authoring, updating, fixing or reviewing Cypress E2E/Component tests (`cypress-docs`, `cypress-explain`, `cypress-tap` also under `.agents/skills/`) |
-| gea-framework | `.agents/skills/gea-framework/SKILL.md` | writing or reviewing Gea components, stores, routes or JSX in member repos (coin-tracker panel, tahmin-ligi); `gea-ui-components`, `react-to-gea-migration`, `playground-browser-bundles` also under `.agents/skills/` (vendored from `dashersw/gea`, pinned by the root `skills-lock.json`) |
+| shadcn | `.agents/skills/shadcn/SKILL.md` | building or reviewing shadcn/ui (React + Tailwind v4 + Radix) UI, e.g. coin-tracker's new panel; official skill from `shadcn-ui/ui`, pinned by the root `skills-lock.json` |
 | opencode-cli | `.agents/skills/opencode-cli/SKILL.md` | delegating subagent roles to the local `opencode` CLI (`zai-coding-plan/glm-5.3` / `glm-5.3-flash`) to save primary quota |
 
 Docs referenced by the router instead of skills: Telegram → `docs/telegram/NOTIFICATIONS.md`
