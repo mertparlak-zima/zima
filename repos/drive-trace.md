@@ -32,9 +32,11 @@ directory. Worktree contents and branches were retained; do not delete them.
 
 ## CI and environment
 
-Own runner `dt-docker-1`, keep-off-between-tasks. Compose and Android tools remain
-under `D:\development\drive-trace`; the runner has no bind to the old project
-directory. Runner label migration remains separate in [runner policy](../docs/runners.md).
+Own runner `dt-docker-1`, keep-off-between-tasks. Android development is paused: the
+Android SDK, AVDs, Gradle homes and runner images were removed on 2026-12-03. The runner
+compose root is `E:\dev\drive-trace\docker-runner`; reinstall Android tools under `E:\dev`
+per the [disk layout](../docs/workspace.md#disk-layout). The runner has no bind to the old
+project directory. Runner label migration remains separate in [runner policy](../docs/runners.md).
 No engine/runner restart is implied. Read the member
 [environment rules](../projects/drive-trace/docs/agent-operations/environment.md)
 before builds, device lanes or cleanup. Workspace setup is not product acceptance.

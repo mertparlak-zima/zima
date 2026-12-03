@@ -11,8 +11,10 @@ okunur.
 
 - Telefon: OPPO **CPH2095** (A72), Android **12 / API 31**, ColorOS; kullanıcının **günlük
   cihazı**. Wi-Fi üzerinde sabit görünen adres: `192.168.1.130`.
-- Host tarafında adb: `D:\development\drive-trace\android-sdk\platform-tools\adb.exe`
-  (PATH'te yok; tam yol kullanılır). Aynı makinede tek adb sunucusu paylaşılır.
+- Host tarafında adb: `E:\dev\android-sdk\platform-tools\adb.exe` (PATH'te yok; tam yol
+  kullanılır). Aynı makinede tek adb sunucusu paylaşılır. Android geliştirme durduğu için
+  SDK 2026-12-03'te kaldırıldı; cihaz işi yeniden başlarsa SDK bu yola kurulur
+  ([disk düzeni](workspace.md#disk-layout)).
 
 ## Bağlantı — kablosuz öncelik (kullanıcı kararları 2026-10-14 / 2026-10-16)
 

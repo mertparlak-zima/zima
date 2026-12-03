@@ -77,6 +77,15 @@ with measured temporary-storage comparison and full-suite evidence.
   `projects/.shared/locks/` (`zima.ps1 locks acquire <resource> -Owner <task-token>`);
   release with the same token. Acquisition is atomic. These are advisory files, not a
   security boundary. Owner/mtime are recorded; breaking a stale lock is a HUMAN decision.
+- **Clean up after yourself (owner decision 2026-12-03).** The engine disk lives on the
+  `E:` SSD ([disk layout](workspace.md#disk-layout)) and must not fill with leftovers.
+  When a task ends, remove the containers, images and volumes that the task created and
+  no longer needs (`docker rm -f <name>`, `docker volume rm <name>`, `docker image rm
+  <ref>`); start one-off containers with `--rm`. Then run `docker image prune -f` and
+  `docker builder prune -f --filter until=168h`. Never remove a running runner container,
+  its image, its `*runner-work` volume, the shared test containers you were told to keep,
+  or containers/images another agent or task is using. Never run `docker system prune
+  -a --volumes`.
 
 ## Lifecycle matrix (owner decisions - do not "harmonize" without a user decision)
 
@@ -148,7 +157,7 @@ hidden cross-repo image dependencies:
 <!-- BEGIN GENERATED RUNNER REGISTRY -->
 | Repo | State | Container | Label today | Label target | Lifecycle | Compose |
 |---|---|---|---|---|---|---|
-| drive-trace | active | dt-docker-1 | (shared pool - no repo label yet) | drive-trace | keep-off-between-tasks | D:\development\drive-trace\docker-runner |
+| drive-trace | active | dt-docker-1 | (shared pool - no repo label yet) | drive-trace | keep-off-between-tasks | E:\dev\drive-trace\docker-runner |
 | coin-tracker | active | ct-docker-1 | coin-tracker | coin-tracker | leave-running | infra/runner/compose.yml |
 | call-tracker | active | dm-docker-1 | daily-moods | call-tracker | stop-when-idle | infra/runner/compose.yml |
 | lg-tv-channel-sort | active | lg-tv-channel-sort-docker-1 | lg-tv-channel-sort | lg-tv-channel-sort | stop-when-idle | infra/runner/compose.yml |

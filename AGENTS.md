@@ -104,6 +104,9 @@ NEVER stop/restart another repo's runner and NEVER quit/restart Docker Desktop w
 
 ## Workspace rules
 
+- Disk layout: active work data (Docker engine, temp roots, caches, toolchains, build
+  outputs) lives on the `E:` SSD under `E:\dev`; never place it on `D:` (HDD, cold archives
+  only). See [disk layout](docs/workspace.md#disk-layout).
 - Agent temp files live in `.agent-tmp/<task>/` inside the relevant project dir; never in
   AppData; never committed; cleaned task-scoped. PARKED decision files live in
   `.local-state/parked/` (durable — temp cleanup must never touch them).

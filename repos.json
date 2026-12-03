@@ -25,7 +25,7 @@
       "path": "projects/drive-trace",
       "runner": {
         "label_status": "pending-migration",
-        "compose": "D:\\development\\drive-trace\\docker-runner",
+        "compose": "E:\\dev\\drive-trace\\docker-runner",
         "container": "dt-docker-1",
         "lifecycle": "keep-off-between-tasks",
         "label": "drive-trace"

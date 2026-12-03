@@ -16,6 +16,24 @@ and chat ID from ignored root `.env`, sends one outbound message, and exits. No 
 MCP server, listener, broker or reply handling is used. See
 [notification rules](telegram/NOTIFICATIONS.md).
 
+## Disk layout
+
+`D:` is a 2 TB HDD and is too slow for builds, tests and Docker. All active work data
+lives on the `E:` SSD under one root, `E:\dev` (owner decision 2026-12-03):
+
+| Path | Use |
+|---|---|
+| `E:\dev\docker\data` | Docker Desktop disk image (`DataFolder` in Docker settings) |
+| `E:\dev\tmp` | User `TEMP` / `TMP` |
+| `E:\dev\android-sdk`, `E:\dev\android-avd`, `E:\dev\gradle-home` | Android toolchain, installed only when Android work resumes |
+| `E:\dev\drive-trace\docker-runner` | drive-trace runner compose root |
+
+Never put new caches, Docker data, build outputs or temp roots on `D:`. `D:` keeps only
+cold archives: the recovery copy below, datasets, and retained drive-trace evidence,
+private material and linked worktrees under `D:\development\drive-trace`. The old Docker
+disk image and Android toolchain on `D:` were deleted on 2026-12-03; Docker started from
+an empty engine on `E:`.
+
 ## Preserved recovery record
 
 The pre-adoption external recovery copy, verified on 2026-10-21, remains at
