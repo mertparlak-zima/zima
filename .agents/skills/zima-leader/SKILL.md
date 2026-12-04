@@ -64,7 +64,11 @@ change affecting a risk class is T3, even when it changes no executable code.
   eyes**, never a substitute for the leader's own judgment. The leader MUST personally read
   and review all critical/important diffs (architecture, schemas/migrations, security,
   data contracts, CI) before approving or merging.
-- Post the review summary as a `<!-- zima:review -->` comment (leader-only gh write).
+- Each independent PR reviewer posts its own findings once as a `<!-- zima:review -->` PR
+  comment (decision 2026-12-04: no relaying of findings through the user). Independence:
+  the prompt tells each reviewer not to read other review comments before posting. The
+  leader reads findings with `gh pr view <n> --comments` and posts the consolidated
+  review summary and fix decisions as its own `<!-- zima:review -->` comment.
 
 ## 5. Cross-repo tasks
 

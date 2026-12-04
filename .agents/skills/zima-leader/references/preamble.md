@@ -19,6 +19,9 @@ Rules that override everything else:
 - Do not start, stop, or inspect another repo's CI runner. If CI is relevant, report and
   let the leader decide.
 - Never write to GitHub (issues/PRs/comments) — the leader performs all gh writes.
+  Sole exception: if the task names you an independent PR reviewer, post your findings
+  exactly once as a PR comment (`gh pr comment <n> --body-file <file>`) whose first line
+  is `<!-- zima:review -->`; do not read other review comments on that PR before posting.
 
 Task:
 <task description, acceptance criteria, constraints>

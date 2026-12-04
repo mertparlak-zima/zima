@@ -18,7 +18,8 @@ Rules that apply regardless of repo-local rules (never-loosened set):
   cleaned task-scoped. PARKED decision files live in zima's `.local-state/parked/` (durable).
 - **Issues**: this repo's issues follow `../../docs/issues.md` — legacy (marker-less) issues
   are READ-ONLY; commit messages use `Refs #N` (never auto-close keywords); `Closes #N`
-  lives in the PR body only; gh writes are leader-only.
+  lives in the PR body only; gh writes are leader-only, except an independent PR reviewer
+  posting its own findings once as a `<!-- zima:review -->` PR comment.
 - **Runners**: labels are routing; never stop another repo's runner or quit Docker
   Desktop; see `../../docs/runners.md`.
 - **Workspace credentials**: Telegram bot token/chat ID come from ignored root
