@@ -6,8 +6,8 @@
 |---|---|
 | Dir | `projects/coin-tracker` |
 | GitHub | https://github.com/mertparlak-zima/coin-tracker |
-| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first architecture (Hono API, PostgreSQL 17, BullMQ worker, Redis) with Gea panel (being rewritten in React + shadcn/ui under the v2 epic #278) |
-| Stack | TypeScript, Gea + Vite (→ React + Vite + shadcn/ui, #283), Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 17 + worker `node:sqlite` WAL), Docker, Node 24 |
+| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first architecture (Hono API, PostgreSQL 19, BullMQ worker, Redis) with Gea panel (being rewritten in React + shadcn/ui under the v2 epic #278) |
+| Stack | TypeScript, Gea + Vite (→ React + Vite + shadcn/ui, #283), Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 19), Docker, Node 24 |
 | Default branch | `main` |
 | Local state | clean |
 
@@ -16,7 +16,7 @@
 - [README](../projects/coin-tracker/README.md)
 - [AGENTS.md](../projects/coin-tracker/AGENTS.md) — product-plan routing + TDD, runner rules, independent-subagent acceptance
 - [Product plan](../projects/coin-tracker/docs/product-plan.md) — new bounded Futures paper-bot specification and dependency roadmap
-- [Development setup](../projects/coin-tracker/docs/development.md) — Docker-first architecture, local PostgreSQL 17/Drizzle, BullMQ worker, and Cypress E2E
+- [Development setup](../projects/coin-tracker/docs/development.md) — Docker-first architecture, local PostgreSQL 19/Drizzle, BullMQ worker, and Cypress E2E
 - [VPS publishing](../projects/coin-tracker/docs/coolify.md) and [backup and recovery](../projects/coin-tracker/docs/coolify-backups.md) — Coin Tracker's Coolify deployment, timers and restore verification
 - [Plan review](../projects/coin-tracker/docs/plan-review-2026-10-26.md) — two independent review lenses, corrections and evidence
 - [GitHub roadmap resources](../projects/coin-tracker/docs/github/README.md) — generated milestone/issue map
@@ -29,7 +29,7 @@
 
 Workflow: `ci.yml` (typecheck/lint/format:check/test/build/test:e2e). Runner: `ct-docker-1`, label
 `coin-tracker` (compliant), lifecycle **leave-running** (owner decision 2026-10-07 —
-never quit Docker Desktop because of another repo's task). Image: `ct-ci-runner:latest` (standalone Ubuntu 24.04 with PostgreSQL, Redis, Xvfb & Chromium libs for headless Cypress; no apt `nodejs`/`npm`, `force-unsafe-io` + BuildKit apt cache mounts). Compose in-repo:
+never quit Docker Desktop because of another repo's task). Image: `ct-ci-runner:latest` (standalone Ubuntu 24.04 with PostgreSQL 19 (PGDG), Redis, Xvfb & Chromium libs for headless Cypress; no apt `nodejs`/`npm`, `force-unsafe-io` + BuildKit apt cache mounts). Compose in-repo:
 `infra/runner/compose.yml`; start via `scripts/start-ci-runner.ps1` (verifies labels).
 2026-10-26: concurrency group + `pull_request: branches: [main]` added (the previously
 zima-filed ci.yml fix is DONE); fork guard and exact label set unchanged.
@@ -47,6 +47,7 @@ zima-filed ci.yml fix is DONE); fork guard and exact label set unchanged.
 
 - 2026-12-02 v2 simplification (owner decision, epic [#278](https://github.com/mertparlak-zima/coin-tracker/issues/278), milestone M12): no Rust rewrite. Phases #279 (remove in-app password/auth; Cloudflare Access only), #280 (single PostgreSQL via Drizzle; worker SQLite journal/outbox removed; DB reset authorized, VPS unused meanwhile), #281 (single indicator library + live/replay parity, closed-candle entries by default, TP/SL modes, Order Blocks removed), #282 (`packages/core` + `apps/*`, compose watch), #283 (React + shadcn/ui panel, sidebar + URL routing; Gea removed from this repo), #284 (docs/skills reduced to short, code-first). During the epic: phase PRs to `main`, one independent review per phase; per-PR VERSION bump and independent acceptance suspended. #277 and UI issues #229–#234/#242 closed as superseded.
 
+- 2026-12-04: PostgreSQL 19 everywhere ([#303](https://github.com/mertparlak-zima/coin-tracker/issues/303), PR #304) — compose/Coolify `postgres:19-alpine` (volume `postgres-data-19`, old volume not migrated) and runner image from PGDG; before this the runner had distro PostgreSQL 16. Runner image changes need build + `up -d --force-recreate runner` + `scripts/start-ci-runner.ps1` (the script alone does not rebuild); see the repo runner README. Same day: worker ownership is a schema-scoped PostgreSQL advisory lock (`sessions.epoch` dropped, PR #302); E2E lanes run in parallel (~2 min, PR #301).
 - Fork-PR guard required on CI (self-hosted runner).
 - Runner stays running; do not "helpfully" stop it when idle.
 - 2026-11-15 Phase A5 decommission: owner authorized complete decommissioning of Cloudflare resources (Issue #150). Workers `coin-tracker-dev`, `coin-tracker-auth-dev`, remote D1 databases, and `coin-tracker.zimastack.com` route have been deleted. Platform runs 100% on local Docker (Hono API, BullMQ worker, Redis; API migrated to 16-table function-free PostgreSQL 17 + Drizzle ORM while worker retains `node:sqlite` WAL `SqliteJournal` in Issue #190).

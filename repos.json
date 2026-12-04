@@ -53,7 +53,7 @@
     },
     {
       "state_note": null,
-      "stack": "TypeScript, Gea + Vite (panel being replaced by React + shadcn/ui, coin-tracker#283), Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 17 + worker node:sqlite WAL), Docker, Node 24, self-hosted CI",
+      "stack": "TypeScript, Gea + Vite (panel being replaced by React + shadcn/ui, coin-tracker#283), Vitest, Cypress E2E, Hono, BullMQ, Redis, Drizzle ORM (PostgreSQL 19), Docker, Node 24, self-hosted CI",
       "local_state": "clean",
       "product": "Coin Tracker",
       "github": "https://github.com/mertparlak-zima/coin-tracker.git",
