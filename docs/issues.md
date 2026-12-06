@@ -33,6 +33,7 @@ ask-first / never) for risk-carrying tasks. Metadata block: Owner, Category
 | Evidence | `<!-- zima:evidence -->` | Commands + results + artifact paths/SHA256. REQUIRED before close (drive-trace's own evidence marker satisfies this). |
 | Decision | `<!-- zima:decision -->` | Decision + rationale + date (mini-ADR); repo-wide significance also goes into the repo's docs per its rules. |
 | Review | `<!-- zima:review -->` | `Review: Tier N because ...` + findings (finding/severity/file:line/suggestion, Conventional Comments labels: issue/suggestion/nitpick + (blocking)/(non-blocking)). Reviewer states `evidence_review` and `test_execution` SEPARATELY — a shell-less reviewer does not run tests. |
+| Report | `<!-- zima:report -->` | Worker/fix agent final report: commits (SHA + subject), what changed per item, verification commands + results, skipped items, open questions. Written by the agent itself, once; not evidence until the leader verifies it. |
 | Note | `<!-- zima:note -->` | Reference/context notes (links, run URLs). |
 
 ### Lifecycle & Comment authorization (no confirmation prompts)
@@ -40,9 +41,13 @@ ask-first / never) for risk-carrying tasks. Metadata block: Owner, Category
 Issue lifecycle operations (opening managed issues within scope, closing issues with evidence,
 status/review/evidence/note comments) and creating pull requests (`gh pr create`) are
 pre-authorized automated operations. The leader executes them directly via `gh` / tooling.
-Single exception to leader-only `gh` writes (decision 2026-12-04): an independent PR reviewer
-posts its own findings exactly once as a `<!-- zima:review -->` PR comment, without reading other
-review comments first; the leader then posts the consolidated review summary.
+Exceptions to leader-only `gh` writes:
+- Decision 2026-12-04: an independent PR reviewer posts its own findings exactly once as a
+  `<!-- zima:review -->` PR comment, without reading other review comments first. The leader
+  then posts the consolidated review summary.
+- Decision 2026-12-06: a worker or fix-round agent posts its final report exactly once as a
+  `<!-- zima:report -->` comment on the report target named in its prompt (the PR, or the issue
+  before a PR exists). The leader reads it there and verifies it independently.
 Agents MUST NOT ask the user for confirmation or approval before creating/closing issues,
 opening PRs, or posting issue comments/updates (e.g. asking "issue açayım mı?", "PR açayım mı?",
 "kapatayım mı?", "onaylıyor musunuz?").

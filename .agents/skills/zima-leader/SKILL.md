@@ -69,6 +69,11 @@ change affecting a risk class is T3, even when it changes no executable code.
   the prompt tells each reviewer not to read other review comments before posting. The
   leader reads findings with `gh pr view <n> --comments` and posts the consolidated
   review summary and fix decisions as its own `<!-- zima:review -->` comment.
+- Worker and fix-round agents post their final report once as a `<!-- zima:report -->`
+  comment on the report target the prompt names (decision 2026-12-06: no relaying of
+  reports through the user). Use the PR for fix rounds and the issue when no PR exists
+  yet. The agent's output is only the comment URL. The leader reads the report from
+  GitHub and still verifies it (diff, checks, CI); a report is not evidence.
 
 ## 5. Cross-repo tasks
 

@@ -33,7 +33,9 @@ history, CI and rules. zima provides surface-level oversight only.
    own local self-hosted Docker runner), evidence retention,
    review-tier minimums, issue standard (legacy issues are read-only; `gh` writes are
    leader-only, except an independent PR reviewer posting its own findings once as a
-   `<!-- zima:review -->` PR comment (decision 2026-12-04); issue operations (open, close, comment) and PR creation are automated
+   `<!-- zima:review -->` PR comment (decision 2026-12-04) and a worker/fix agent posting
+   its final report once as a `<!-- zima:report -->` comment on its named target
+   (decision 2026-12-06); issue operations (open, close, comment) and PR creation are automated
    without user approval prompts). Member adoption follows the [workspace record](docs/workspace.md); deferred members
    keep their existing rules/location until a separate authorized transition.
 8. Scope all content searches under `projects/<repo>/`. Root-wide searches only for

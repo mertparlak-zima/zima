@@ -19,7 +19,9 @@ Rules that apply regardless of repo-local rules (never-loosened set):
 - **Issues**: this repo's issues follow `../../docs/issues.md` — legacy (marker-less) issues
   are READ-ONLY; commit messages use `Refs #N` (never auto-close keywords); `Closes #N`
   lives in the PR body only; gh writes are leader-only, except an independent PR reviewer
-  posting its own findings once as a `<!-- zima:review -->` PR comment.
+  posting its own findings once as a `<!-- zima:review -->` PR comment and a worker/fix
+  agent posting its final report once as a `<!-- zima:report -->` comment on its named
+  report target.
 - **Runners**: labels are routing; never stop another repo's runner or quit Docker
   Desktop; see `../../docs/runners.md`.
 - **Workspace credentials**: Telegram bot token/chat ID come from ignored root
