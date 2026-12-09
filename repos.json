@@ -79,10 +79,10 @@
         "agents": "AGENTS.md",
         "readme": "README.md",
         "key": [
-          "docs/product-plan.md",
-          "docs/plan-review-2026-10-26.md",
+          "docs/README.md",
+          "docs/architecture.md",
           ".agents/skills/README.md",
-          "docs/reset-2026-10-26.md"
+          "docs/development.md"
         ],
         "skills": ".agents/skills/README.md"
       },

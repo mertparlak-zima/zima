@@ -6,29 +6,30 @@
 |---|---|
 | Dir | `projects/coin-tracker` |
 | GitHub | https://github.com/mertparlak-zima/coin-tracker |
-| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first DDD + Clean Architecture (Hono API, PostgreSQL 19, BullMQ worker, Redis; layers `packages/{domain,application,contracts,shared,infrastructure}`) with Gea panel (being rewritten in React + shadcn/ui under the v2 epic #278) |
-| Stack | TypeScript, Gea + Vite (→ React + Vite + shadcn/ui, #283), Vitest, Cypress E2E, Hono, zod (contracts), BullMQ, Redis, Drizzle ORM (PostgreSQL 19), Docker, Node 24 |
+| Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first DDD + Clean Architecture (Hono API, PostgreSQL 19, BullMQ worker, Redis; layers `packages/{domain,application,contracts,shared,infrastructure}`) with React + Vite + shadcn/ui panel |
+| Stack | TypeScript, React + Vite + shadcn/ui, Vitest, Cypress E2E, Hono, zod (contracts), BullMQ, Redis, Drizzle ORM (PostgreSQL 19), Docker, Node 24 |
 | Default branch | `main` |
 | Local state | clean |
 
 ## Entry documents
 
-- [README](../projects/coin-tracker/README.md)
-- [AGENTS.md](../projects/coin-tracker/AGENTS.md) — product-plan routing + TDD, runner rules, independent-subagent acceptance
-- [Product plan](../projects/coin-tracker/docs/product-plan.md) — new bounded Futures paper-bot specification and dependency roadmap
+- [README](../projects/coin-tracker/README.md) — stack, quick start, and npm script index
+- [AGENTS.md](../projects/coin-tracker/AGENTS.md) — code-first rules, PR VERSION +0.01, runner rules, independent acceptance
+- [Documentation index](../projects/coin-tracker/docs/README.md) — overview, architecture diagram, and code path map
 - [Architecture](../projects/coin-tracker/docs/architecture.md) and [ADR 0001](../projects/coin-tracker/docs/adr/0001-ddd-clean-architecture.md) — DDD + Clean Architecture layers, dependency rules, guards (#312)
-- [Development setup](../projects/coin-tracker/docs/development.md) — Docker-first architecture, local PostgreSQL 19/Drizzle, BullMQ worker, and Cypress E2E
+- [Development setup](../projects/coin-tracker/docs/development.md) — local commands, PostgreSQL 19/Drizzle, test isolation, E2E harness, env, and versioning
+- [Panel](../projects/coin-tracker/docs/panel.md) — React + shadcn/ui screens, SSE stream, FSD guards, and error mapping
+- [Bot commands](../projects/coin-tracker/docs/bot-commands.md) — durable `POST /api/bot/commands` protocol and worker receipts
+- [Session history](../projects/coin-tracker/docs/history.md) and [Export schema](../projects/coin-tracker/docs/export-schema.md) — history queries, PnL overview, and JSON/CSV export
 - [VPS publishing](../projects/coin-tracker/docs/coolify.md) and [backup and recovery](../projects/coin-tracker/docs/coolify-backups.md) — Coin Tracker's Coolify deployment, timers and restore verification
-- [Plan review](../projects/coin-tracker/docs/plan-review-2026-10-26.md) — two independent review lenses, corrections and evidence
 - [GitHub roadmap resources](../projects/coin-tracker/docs/github/README.md) — generated milestone/issue map
-- [Repo skills](../projects/coin-tracker/.agents/skills/README.md) — development, engine and data/access rules; every functional change updates affected skills and docs
+- [Repo skills](../projects/coin-tracker/.agents/skills/README.md) — `coin-tracker-development` and `coin-tracker-domain` (general skills live in workspace root)
 - [Workspace Cloudflare MCP runbook](../docs/cloudflare.md) — shared connection/tool checks; legacy Cloudflare resources decommissioned in #150 Phase A5
-- [Reset record](../projects/coin-tracker/docs/reset-2026-10-26.md) — 2026-10-26 cancellation audit (issues/milestones closed, delete/keep inventory, verification)
 - CLAUDE.md in-repo is a pointer stub to AGENTS.md (single-source pattern)
 
 ## CI and runner
 
-Workflow: `ci.yml` (typecheck/lint/format:check/check:source-lines/check:circular/check:folder-readmes/check:naming/test/build/test:e2e). Runner: `ct-docker-1`, label
+Workflow: `ci.yml` (typecheck/lint/format:check/check:source-lines/check:circular/check:folder-readmes/check:naming/check:version/test:run/build). Runner: `ct-docker-1`, label
 `coin-tracker` (compliant), lifecycle **leave-running** (owner decision 2026-10-07 —
 never quit Docker Desktop because of another repo's task). Image: `ct-ci-runner:latest` (standalone Ubuntu 24.04 with PostgreSQL 19 (PGDG), Redis, Xvfb & Chromium libs for headless Cypress; no apt `nodejs`/`npm`, `force-unsafe-io` + BuildKit apt cache mounts). Compose in-repo:
 `infra/runner/compose.yml`; start via `scripts/start-ci-runner.ps1` (verifies labels).
@@ -45,6 +46,8 @@ zima-filed ci.yml fix is DONE); fork guard and exact label set unchanged.
   M9 (foundation) and M10 (paper MVP/acceptance); old closed resources remain historical.
 
 ## Leader notes
+
+- 2026-12-09 #284 (Faz F, closing #278): `docs/` trimmed to 14 kept files, repo skills merged into `coin-tracker-development` + `coin-tracker-domain`, general skill copies (`drizzle`, `cypress-*`) removed in favor of workspace root, dead scripts/trivial tests removed, ESLint comment/import-order rules added, and epic process exceptions ended (`VERSION` bump + `check:version` in CI + independent acceptance restored; `VERSION` `0.03 → 0.04`).
 
 - 2026-12-02 v2 simplification (owner decision, epic [#278](https://github.com/mertparlak-zima/coin-tracker/issues/278), milestone M12): no Rust rewrite. Phases #279 (remove in-app password/auth; Cloudflare Access only), #280 (single PostgreSQL via Drizzle; worker SQLite journal/outbox removed; DB reset authorized, VPS unused meanwhile), #281 (single indicator library + live/replay parity, closed-candle entries by default, TP/SL modes, Order Blocks removed), #282 (`packages/core` + `apps/*`, compose watch), #283 (React + shadcn/ui panel, sidebar + URL routing; Gea removed from this repo), #284 (docs/skills reduced to short, code-first). During the epic: phase PRs to `main`, one independent review per phase; per-PR VERSION bump and independent acceptance suspended. #277 and UI issues #229–#234/#242 closed as superseded.
 
