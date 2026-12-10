@@ -7,7 +7,7 @@
 | Dir | `projects/coin-tracker` |
 | GitHub | https://github.com/mertparlak-zima/coin-tracker |
 | Product | Coin Tracker — sandbox-only Binance Futures paper bot; Docker-first DDD + Clean Architecture (Hono API, PostgreSQL 19, BullMQ worker, Redis; layers `packages/{domain,application,contracts,shared,infrastructure}`) with React + Vite + shadcn/ui panel |
-| Stack | TypeScript, React + Vite + shadcn/ui, Vitest, Cypress E2E, Hono, zod (contracts), BullMQ, Redis, Drizzle ORM (PostgreSQL 19), Docker, Node 24 |
+| Stack | TypeScript, React + Vite + shadcn/ui, Vitest, Cypress E2E, Hono, zod (contracts), BullMQ, Redis 8, Drizzle ORM (PostgreSQL 19), Docker, Node 24 |
 | Default branch | `main` |
 | Local state | clean |
 
@@ -21,7 +21,7 @@
 - [Panel](../projects/coin-tracker/docs/panel.md) — React + shadcn/ui screens, SSE stream, FSD guards, and error mapping
 - [Bot commands](../projects/coin-tracker/docs/bot-commands.md) — durable `POST /api/bot/commands` protocol and worker receipts
 - [Session history](../projects/coin-tracker/docs/history.md) and [Export schema](../projects/coin-tracker/docs/export-schema.md) — history queries, PnL overview, and JSON/CSV export
-- [VPS publishing](../projects/coin-tracker/docs/coolify.md) and [backup and recovery](../projects/coin-tracker/docs/coolify-backups.md) — Coin Tracker's Coolify deployment, timers and restore verification
+- [VPS publishing](../projects/coin-tracker/docs/coolify.md) — Coolify 4-resource deployment (managed Postgres 19 + Redis 8, `api` and `worker` apps), watch paths, rollback; no backups (DB disposable)
 - [GitHub roadmap resources](../projects/coin-tracker/docs/github/README.md) — generated milestone/issue map
 - [Repo skills](../projects/coin-tracker/.agents/skills/README.md) — `coin-tracker-development` and `coin-tracker-domain` (general skills live in workspace root)
 - [Workspace Cloudflare MCP runbook](../docs/cloudflare.md) — shared connection/tool checks; legacy Cloudflare resources decommissioned in #150 Phase A5
@@ -47,6 +47,7 @@ zima-filed ci.yml fix is DONE); fork guard and exact label set unchanged.
 
 ## Leader notes
 
+- 2026-12-10 #166 Coolify clean install (PR #339): four Coolify resources — managed `postgres:19-alpine` and `redis:8.12.2-alpine`, `coin-tracker-api` (domain) and `coin-tracker-worker` (no domain) building the shared Dockerfile; per-app watch paths from `infra/compose/coolify-watch-paths.json` (guard test); DB URLs runtime-only and enforced in-app under `NODE_ENV=production`; memory limits api 2g / worker 4g as leak guards; runner image on Redis 8.12.2 (#305). Old app and volumes deleted; all four healthy, docs-only push deployed nothing. Live soak remains. Coolify MCP rules: [docs/coolify-mcp.md](../docs/coolify-mcp.md). `VERSION` `0.07 → 0.08`.
 - 2026-12-09 #314 (PR #324): one shared multi-stage `infra/docker/Dockerfile` with compose `target:` stages (api/worker/dev/seed); cache-mounted `npm ci`, prod images drop dev deps and dangling workspace links. Requires Docker Engine 23+ (BuildKit default). Measured: cold build 68 s → 30.5 s; warm app-only edits ~59–73% of before (≤50% target not met: ~2.2 s fixed Compose/buildx overhead, accepted by owner). `VERSION` `0.04 → 0.05`.
 - 2026-12-09 #284 (Faz F, closing #278): `docs/` trimmed to 14 kept files, repo skills merged into `coin-tracker-development` + `coin-tracker-domain`, general skill copies (`drizzle`, `cypress-*`) removed in favor of workspace root, dead scripts/trivial tests removed, ESLint comment/import-order rules added, and epic process exceptions ended (`VERSION` bump + `check:version` in CI + independent acceptance restored; `VERSION` `0.03 → 0.04`).
 
