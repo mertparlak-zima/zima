@@ -23,13 +23,14 @@ for `coolify`) before relying on it. Never assume a configuration file implies a
 1. **Read freely.** Use overview, list, get, deployment history, env key names, storages
    and rollback image lists without asking. Start with `coolify_help` and
    `get_infrastructure_overview`, then `search_resources`.
-2. **Ask before every change.** Any write, deploy, control, rollback or delete
+2. **Ask before changes, as one batch.** Writes, deploys, control, rollback and deletes
    (`create_*`, `manage_*`, `deploy`, `control`, `cancel_deployment`,
-   `rollback_application`, `docker_cleanup`) needs the owner's explicit yes in the active
-   chat for that action. Name the resource, the action and the effect. One approval covers
-   one action. There are no standing approvals, and a plan approval is not one
-   (owner decision 2026-12-10). Actions that take `confirm=true` are destructive: state
-   that they cannot be undone.
+   `rollback_application`, `docker_cleanup`) need the owner's explicit yes in the active
+   chat. Present the planned changes as one numbered list (resource, action, effect) and
+   get one approval for the whole list (owner decision 2026-12-10). The approval covers
+   exactly that list: anything added or changed later needs a new approval. Mark
+   destructive items (`confirm=true`, deletes) as irreversible in the list. No standing
+   approvals across tasks.
 3. **Secrets.** Prefer `list_env_keys` (names only). Use `get_env_values` only when a
    value is needed. It returns every value of the resource, so call it once and never
    repeat any value in chat, issues, PRs, commits, files or logs. Values that are

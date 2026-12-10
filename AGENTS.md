@@ -72,7 +72,7 @@ phone → `docs/devices.md` (before any device/adb operation); Cloudflare/MCP �
 verify actual session tools/account access, not just saved configuration); web service
 exposure → [docs/web-services.md](docs/web-services.md) (proxied Cloudflare A record + Coolify
 HTTPS domain; before opening any service to the internet); Coolify MCP → [docs/coolify-mcp.md](docs/coolify-mcp.md)
-(reads free; each change needs the owner's per-action yes); VPS security/maintenance → [docs/vps/README.md](docs/vps/README.md).
+(reads free; changes need the owner's yes on a listed batch); VPS security/maintenance → [docs/vps/README.md](docs/vps/README.md).
 
 ## Telegram notifications — one-way only
 

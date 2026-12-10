@@ -112,3 +112,5 @@ The owner's zimastack-vps-guvenlik-ve-bakim-runbook.md (ZimaStack VPS security/m
 ## Coolify MCP: reads free, changes per-action approved - 2026-12-10
 
 The owner enabled the Coolify MCP server (`https://admin.zimastack.com/mcp`) and said: "kesinlikle bana sormadan write işlemi yapma mcp ile". Agents may use Coolify MCP read tools freely. Every write, deploy, control, rollback or delete needs the owner's explicit yes in the active chat for that single action. Rules: [coolify-mcp.md](coolify-mcp.md).
+
+Update the same day: the owner said "tek tek onay değil de toplu şekilde onay alsan yeterli". Changes are approved as one listed batch; the approval covers only the listed items.
