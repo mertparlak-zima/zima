@@ -122,4 +122,4 @@ its own check when a migration has run.
 - [Database backups](https://coolify.io/docs/databases/backups) · [storage backups](https://coolify.io/docs/core/persistent-storage/storage-mounts/backups)
 - [Cloudflare DNS record types](https://developers.cloudflare.com/dns/manage-dns-records/reference/record-types/)
 - [Coin Tracker repository card](../repos/coin-tracker.md) — link to a validated workspace deployment and backup example.
-- [Workspace router](../AGENTS.md) · [documentation index](README.md) · [cloudflare.md](cloudflare.md)
+- [Workspace router](../AGENTS.md) · [documentation index](README.md) · [cloudflare.md](cloudflare.md) · [coolify-mcp.md](coolify-mcp.md)

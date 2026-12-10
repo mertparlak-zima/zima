@@ -108,3 +108,7 @@ Telegram notifications are no longer sent automatically upon task completion, CI
 ## VPS runbook documented in repo - 2026-11-26
 
 The owner's zimastack-vps-guvenlik-ve-bakim-runbook.md (ZimaStack VPS security/maintenance baseline of 2026-11-26) was split losslessly into [vps/](vps/README.md) so agents understand the server hosting the member projects; the loose root file was removed. The docs contain real IPs/fingerprints (no secrets): keep the repo private.
+
+## Coolify MCP: reads free, changes per-action approved - 2026-12-10
+
+The owner enabled the Coolify MCP server (`https://admin.zimastack.com/mcp`) and said: "kesinlikle bana sormadan write işlemi yapma mcp ile". Agents may use Coolify MCP read tools freely. Every write, deploy, control, rollback or delete needs the owner's explicit yes in the active chat for that single action. Rules: [coolify-mcp.md](coolify-mcp.md).
